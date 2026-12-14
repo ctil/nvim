@@ -101,6 +101,12 @@ if vim.env.REX_SESSION and not vim.env.TMUX then
   vim.keymap.set('n', '<C-l>', rex_navigate('l', 'right'), { desc = 'Navigate right (vim/Rex)' })
 end
 
+-- Clear multicursors (0.13's default <C-l> is taken by split navigation)
+local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+vim.keymap.set('n', '<C-c>', function()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = 'Clear multicursors' })
+
 -- Harpoon
 vim.keymap.set('n', '<leader>hh', require('harpoon.ui').toggle_quick_menu, { desc = 'Open harpoon menu' })
 vim.keymap.set('n', '<leader>ha', require('harpoon.mark').add_file, { desc = 'Add harpoon mark' })
